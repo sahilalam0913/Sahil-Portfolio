@@ -13,6 +13,7 @@ const form=document.querySelector('#brief'), steps=[...form.querySelectorAll('fi
 const find=id=>document.getElementById(id);
 let step=0;
 const person=find('person'),goal=find('goal'),note=find('status'),recap=find('recap');
+window.addEventListener('pageshow',()=>{delete form.dataset.sending});
 const choices=()=>[...form.querySelectorAll('input:checked')].map(box=>box.value);
 function showStep(index){
  step=index;
@@ -41,6 +42,12 @@ form.addEventListener('submit',event=>{
  if(step===2&&!goal.value.trim()){note.textContent='Add a short project goal.';goal.focus();return}
  if(step<3){showStep(step+1);return}
  if(find('fax').value)return;
+ if(!person.value.trim() || !person.validity.valid || !find('reply').validity.valid || /[<>\r\n]/.test(person.value)){
+   showStep(0);note.textContent='Check your name and email address.';return;
+ }
+ if(!goal.value.trim() || !goal.validity.valid){showStep(2);note.textContent='Check your project goal.';return}
+ if(form.dataset.sending)return;
+ form.dataset.sending='yes';
  find('included').value=choices().join(', ');
  note.textContent='Continue with FormSubmit to complete your enquiry. If delivery fails, copy your brief and email Sahil directly.';
  HTMLFormElement.prototype.submit.call(form);

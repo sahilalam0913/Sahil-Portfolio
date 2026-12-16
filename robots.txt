@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /*.webp$
+
+Sitemap: https://aiwithsahil.org/sitemap.xml
