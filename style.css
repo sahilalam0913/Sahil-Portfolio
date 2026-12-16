@@ -121,7 +121,7 @@ label[for=reply]{display:block;margin-top:22px}#fax{position:absolute;left:-9999
 .rolebar i{font-weight:400;color:#c3c3cb}
 .rolebar a,.stage #motion{border:1px solid #ffffff40;border-radius:40px;height:44px;min-width:44px;display:grid;place-items:center;color:white}
 .rolebar a:last-child{padding:0 24px}
-.stage #motion{right:4%;bottom:24px;font-size:22px}
+.stage #motion{right:4%;bottom:24px;font-size:13px;padding:0 16px}
 .stage a:hover,.stage #motion:hover{background:#851232}
 @media(max-width:760px){
  .stage{height:clamp(510px,calc(100svh - 70px),820px)}

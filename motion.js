@@ -18,7 +18,7 @@ let active=!reduce.matches;
  function finish(){
   cancelAnimationFrame(frame);
   stage.classList.remove('playing');
-  toggle.textContent='↻';
+  toggle.textContent='Replay';
   toggle.setAttribute('aria-label','Replay introduction');
   if(ready)draw(1);
  }
@@ -32,7 +32,7 @@ let active=!reduce.matches;
   if(reduce.matches)return finish();
   ctx.clearRect(0,0,1000,1000);
   stage.classList.add('playing');
-  toggle.textContent='»';
+  toggle.textContent='Skip';
   toggle.setAttribute('aria-label','Skip introduction');
   start=performance.now();
   frame=requestAnimationFrame(tick);
