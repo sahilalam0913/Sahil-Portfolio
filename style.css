@@ -97,3 +97,12 @@ label[for=reply]{display:block;margin-top:22px}#fax{position:absolute;left:-9999
  #work .project-links{gap:12px 16px}
  #work .project-links a{font-size:.9rem}
 }
+#evidence article{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #cabec0;padding-top:24px}
+#evidence small{color:#781632;letter-spacing:.06em}
+#evidence h3{margin:12px 0 0}
+#evidence strong{color:#72142b}
+#evidence .proof{margin:auto 0 14px;border:1px solid #dedada}
+#evidence .proof:hover img{transform:none}
+#evidence .maps{grid-column:1/-1;gap:24px}
+@media(min-width:761px){#evidence .maps{display:grid;grid-template-columns:1fr 1fr;gap:2.5%;align-items:center}#evidence .maps .proof{margin:0}}
+@media(min-width:761px) and (max-width:1000px){#work .feature:first-child .poster{min-height:0;height:auto;aspect-ratio:1.5;align-self:center}}
