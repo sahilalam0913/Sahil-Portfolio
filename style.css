@@ -106,3 +106,44 @@ label[for=reply]{display:block;margin-top:22px}#fax{position:absolute;left:-9999
 #evidence .maps{grid-column:1/-1;gap:24px}
 @media(min-width:761px){#evidence .maps{display:grid;grid-template-columns:1fr 1fr;gap:2.5%;align-items:center}#evidence .maps .proof{margin:0}}
 @media(min-width:761px) and (max-width:1000px){#work .feature:first-child .poster{min-height:0;height:auto;aspect-ratio:1.5;align-self:center}}
+
+/* Kinetic portrait */
+.stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(540px,calc(100svh - 90px),980px);background:radial-gradient(ellipse 46% 66% at 50% 47%,#1b1c21 0%,#0a0a0c 60%,#060505 100%)}
+.reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.dust{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#portrait{height:100%;width:auto;max-width:none;position:absolute;left:50%;transform:translateX(-50%);mask-image:linear-gradient(#000 58%,transparent 99%)}
+.signature{position:absolute;width:min(76vw,1450px,152svh);left:50%;top:64%;transform:translate(-50%,-50%)}
+.signature h1{margin:0;line-height:0}
+.signature svg{width:100%;display:block;overflow:visible}
+.first{display:none}
+.rolebar{display:flex;align-items:center;gap:12px;position:absolute;width:100%;padding:clamp(15px,2vw,32px) 2% 0}
+.rolebar p{font-size:clamp(18px,2.05vw,35px);font-weight:bold;letter-spacing:-.055em;margin-right:auto}
+.rolebar i{font-weight:400;color:#c3c3cb}
+.rolebar a,.stage #motion{border:1px solid #ffffff40;border-radius:40px;height:44px;min-width:44px;display:grid;place-items:center;color:white}
+.rolebar a:last-child{padding:0 24px}
+.stage #motion{right:4%;bottom:24px;font-size:22px}
+.stage a:hover,.stage #motion:hover{background:#851232}
+@media(max-width:760px){
+ .stage{height:clamp(510px,calc(100svh - 70px),820px)}
+ .signature{width:92vw;top:61%}
+ #portrait{height:min(78%,123vw);top:calc(61% - min(43%,68vw))}
+ .rolebar{padding:24px 1% 0;gap:7px}
+ .rolebar a{height:37px;min-width:37px;font-size:14px}
+ .rolebar a:last-child{padding:0 14px}
+ .rolebar p{font-size:clamp(16px,4.8vw,24px)}
+ .rolebar i{display:block}
+ .stage #motion{bottom:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .playing .signature{animation:settle 3s cubic-bezier(.73,0,.19,1) both}
+ .playing .first{display:block;animation:writeName 2.15s both}
+ .playing .last{animation:writeTitle 2.15s both}
+ .playing .rolebar{animation:showRole .65s 2.6s both}
+ .playing:before{content:"";position:absolute;top:47%;left:50%;background:white;border-radius:50px;animation:spark 1.12s both;box-shadow:0 0 30px #ffffff72}
+}
+@keyframes spark{0%{width:0;height:0;transform:translate(-50%,5vh)}30%,48%{width:15px;height:15px;transform:translate(-50%,-50%)}70%{width:8vw;height:10px;transform:translate(-50%,-50%) rotate(-32deg)}100%{width:3px;height:3px;transform:translate(35vw,0);opacity:0}}
+@keyframes writeName{0%,32%{clip-path:inset(0 100% 0 0)}60%,74%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes writeTitle{0%,74%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
+@keyframes settle{0%,72%{top:47%}}
+@keyframes showRole{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.stage #motion{display:none}}

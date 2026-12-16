@@ -1,12 +1,71 @@
-const toggle=document.querySelector('#motion'),art=document.querySelector('.art');
-let active=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function update(){
- art.classList.toggle('flow',active);
- toggle.classList.toggle('paused',!active);
- toggle.setAttribute('aria-label',active?'Pause animation':'Play animation');
-}
-toggle.onclick=()=>{active=!active;update()};
-update();
+const stage=document.querySelector('.stage'),toggle=document.querySelector('#motion');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let active=!reduce.matches;
+(()=>{
+ const canvas=document.querySelector('#portrait'),ctx=canvas.getContext('2d');
+ const photo=new Image();
+ let points=[],frame=0,start=0,ready=false;
+ function draw(progress){
+  ctx.clearRect(0,0,1000,1000);
+  for(const [x,y,size,delay,dx,dy,light] of points){
+   const t=Math.min(1,Math.max(0,(progress-delay)*1.8));
+   if(!t)continue;
+   const spread=(1-t)**3;
+   ctx.globalAlpha=light*t;
+   ctx.fillRect(x+dx*spread,y+dy*spread,size,size);
+  }
+ }
+ function finish(){
+  cancelAnimationFrame(frame);
+  stage.classList.remove('playing');
+  toggle.textContent='↻';
+  toggle.setAttribute('aria-label','Replay introduction');
+  if(ready)draw(1);
+ }
+ function tick(now){
+  const time=now-start;
+  if(time>=5200)return finish();
+  if(time>=2400&&ready)draw((time-2400)/2800);
+  frame=requestAnimationFrame(tick);
+ }
+ function play(){
+  if(reduce.matches)return finish();
+  ctx.clearRect(0,0,1000,1000);
+  stage.classList.add('playing');
+  toggle.textContent='»';
+  toggle.setAttribute('aria-label','Skip introduction');
+  start=performance.now();
+  frame=requestAnimationFrame(tick);
+ }
+ toggle.onclick=()=>stage.classList.contains('playing')?finish():play();
+ reduce.addEventListener('change',()=>{active=!reduce.matches;finish()});
+ photo.onload=()=>{
+  const sample=document.createElement('canvas');
+  sample.width=sample.height=800;
+  const source=sample.getContext('2d');
+  source.drawImage(photo,0,0,800,800);
+  const data=source.getImageData(0,0,800,800).data;
+  const shape=new Path2D('M0 800 L0 685 Q15 623 65 598 L265 490 Q275 461 302 457 L302 429 Q265 405 279 368 Q263 371 249 304 Q215 259 233 195 L223 181 Q244 185 251 144 Q310 24 397 75 Q467 6 559 171 L578 193 Q557 283 546 305 L533 363 Q542 406 500 429 L501 459 Q534 463 544 505 L772 636 L800 720 L800 800Z');
+  for(let y=44;y<800;y+=3.6)for(let x=0;x<800;x+=3.6){
+   const a=x+Math.random()*3,b=y+Math.random()*3;
+   if(!source.isPointInPath(shape,a,b))continue;
+   const i=(Math.floor(b)*800+Math.floor(a))*4;
+   const l=(.3*data[i]+.6*data[i+1]+.1*data[i+2])/255;
+   const tone=Math.pow(l,1.65)*(b>455&&l>.84?.38:1);
+   if(Math.random()>.35+tone*.95)continue;
+   const drift=Math.random()<.09?85:2;
+   const size=1+Math.random()*2.7+tone*1.5;
+   points.push([a+100+(Math.random()-.5)*drift,b+(Math.random()-.5)*drift,size,
+    Math.random()*.32+b*.00014,(Math.random()-.5)*900,(Math.random()-.5)*760,
+    Math.min(1,(.085+tone*1.6)*(.5+Math.random()))]);
+  }
+  ctx.fillStyle='#e0e5ff';
+  ready=true;
+  if(!stage.classList.contains('playing'))draw(1);
+ };
+ photo.src='portrait.webp';
+ if(!location.hash&&active)play();
+})();
 
 // Short, tapered liquid trail on fine pointers. The native cursor stays usable.
 (()=>{
