@@ -4,6 +4,9 @@ RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
 RewriteRule ^(?:README\.md|.*\.(?:bak|sql|log|ini|env|old|swp))$ - [F,L,NC]
 RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
 RewriteRule ^index\.html$ https://aiwithsahil.org/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.aiwithsahil\.org$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^ https://aiwithsahil.org%{REQUEST_URI} [R=301,L]
 </IfModule>
 <IfModule mod_headers.c>
 Header always set X-Content-Type-Options "nosniff"
