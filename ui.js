@@ -14,7 +14,25 @@ const find=id=>document.getElementById(id);
 let step=0;
 const person=find('person'),goal=find('goal'),note=find('status'),recap=find('recap');
 
-const choices=()=>[...form.querySelectorAll('input:checked')].map(box=>box.value);
+const audit=find('auditmode'),address=find('auditurl');
+function setAudit(on){
+ audit.checked=on;
+ find('auditarea').hidden=!on;
+ if(on){
+  form.querySelector('.choices input').checked=true;
+  if(!goal.value)goal.value='Please review my website and suggest three improvements.';
+ }else if(goal.value==='Please review my website and suggest three improvements.')goal.value='';
+ if(step!==0)showStep(0);
+}
+audit.onchange=()=>setAudit(audit.checked);
+document.querySelector('[data-audit]').onclick=()=>{if(!form.dataset.sending){setAudit(true);address.focus({preventScroll:true})}};
+const selected=new URLSearchParams(location.search).get('service');
+const serviceMap=new Map([['seo','Local search'],['geo','SEO & GEO'],['shopify','Shopify'],['google-ads','Google Ads'],['personal-branding','Personal branding']]);
+for(const box of form.querySelectorAll('.choices input'))if(box.value===serviceMap.get(selected))box.checked=true;
+function message(){
+ return (audit.checked?'Free website audit — '+address.value.trim()+'\n':'')+goal.value.trim();
+}
+const choices=()=>[...form.querySelectorAll('.choices input:checked')].map(box=>box.value);
 function showStep(index){
  step=index;
  steps.forEach((field,i)=>field.hidden=i!==step);
@@ -24,7 +42,7 @@ function showStep(index){
  find('copy').hidden=step!==3;
  find('next').textContent=['Next','Next','Review brief','Send brief'][step];
  note.textContent='';
- if(step===3)recap.textContent=['Hi Sahil,','I’m '+person.value.trim()+'.','Email: '+find('reply').value,'Services: '+choices().join(', '),'Goal: '+goal.value.trim(),'Timeline: '+find('timing').value].join('\n');
+ if(step===3)recap.textContent=['Hi Sahil,','I’m '+person.value.trim()+'.','Email: '+find('reply').value,'Services: '+choices().join(', '),'Goal: '+message(),'Timeline: '+find('timing').value].join('\n');
  const focus=steps[step].querySelector('input,textarea')||recap;
  focus.tabIndex=0;focus.focus({preventScroll:true});
  if(form.getBoundingClientRect().bottom>innerHeight||form.getBoundingClientRect().top<0)form.scrollIntoView({block:'center'});
@@ -38,6 +56,13 @@ form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(form.dataset.sending)return;
  if(step===4){showStep(0);return}
+ if(audit.checked){
+  try{
+   const u=new URL(address.value);
+   if(!['http:','https:'].includes(u.protocol)||u.username||u.password||!address.validity.valid)throw Error();
+  }catch{showStep(0);note.textContent='Enter a public URL starting with https:// or http://';address.focus();return}
+  if(message().length>600){showStep(2);note.textContent='Shorten the goal by '+(message().length-600)+' characters to fit the link.';return}
+ }
  if(step===0&&!person.value.trim()){note.textContent='Please enter a name.';person.focus();return}
  if(step===0&&(!find('reply').validity.valid||!/^\S+@\S+\.\S+$/.test(find('reply').value))){note.textContent='Enter a valid reply email.';find('reply').focus();return}
  if(step===1&&!choices().length){note.textContent='Choose at least one service.';return}
@@ -50,9 +75,9 @@ form.addEventListener('submit',async event=>{
  if(!goal.value.trim() || !goal.validity.valid){showStep(2);note.textContent='Check your project goal.';return}
  if(!choices().length){showStep(1);note.textContent='Select a service.';return}
  find('included').value=choices().join(', ');
- const body=JSON.stringify(Object.fromEntries(new FormData(form)));
+ const body=JSON.stringify({...Object.fromEntries(new FormData(form)),message:message()});
  form.dataset.sending='yes';
- const buttons=[find('back'),find('next')];
+ const buttons=[find('back'),find('next'),audit,address];
  buttons.forEach(b=>b.disabled=true);
  find('next').textContent='Sending…';
  note.textContent='Sending your brief…';
@@ -66,7 +91,7 @@ form.addEventListener('submit',async event=>{
   if(response.status===429){note.textContent='Too many attempts. Try again in 15 minutes or email sahilwork122@gmail.com.';return}
   if(response.status===422){note.textContent='Please check your name, email and project details.';return}
   if(!response.ok || (await response.json()).state!=='queued')throw new Error('Unconfirmed');
-  form.reset();
+  form.reset();find('auditarea').hidden=true;
   step=4;
   steps.forEach(f=>f.hidden=true);
   find('counter').textContent='Complete';
@@ -90,3 +115,13 @@ document.querySelectorAll('[data-service]').forEach(link=>link.onclick=()=>{
  if(box)box.checked=true;
  if(step===3)showStep(1);
 });
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(items=>items.forEach(item=>{
+  if(item.isIntersecting){
+   item.target.animate([{opacity:.15,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.17,.75,.26,1)'});
+   observer.unobserve(item.target);
+  }
+ }),{threshold:.05});
+ document.querySelectorAll('.reading a,.compare,.client figure,.seal,.platforms,.auditbox,#work article').forEach(el=>observer.observe(el));
+}
