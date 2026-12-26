@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "org.aiwithsahil/portfolio",
+  "title": "AI With Sahil",
+  "version": "1.0.0",
+  "description": "Read-only public portfolio, services and site links for Sahil Alam.",
+  "websiteUrl": "https://aiwithsahil.org/",
+  "remotes": [
+    {"type":"streamable-http","url":"https://aiwithsahil.org/mcp.php","supportedProtocolVersions":["2025-11-25","2025-06-18"]}
+  ]
+}

@@ -147,3 +147,6 @@ label[for=reply]{display:block;margin-top:22px}#fax{position:absolute;left:-9999
 @keyframes settle{0%,72%{top:47%}}
 @keyframes showRole{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.stage #motion{display:none}}
+
+/* Agent-readable site information links, visible at every viewport. */
+footer.wrap{flex-wrap:wrap;gap:14px 24px}footer .site-information{display:flex;flex-wrap:wrap;gap:10px 18px}footer .site-information a,footer.wrap>a{margin-right:0}

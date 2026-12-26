@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "org.aiwithsahil/portfolio",
+    "title": "AI With Sahil",
+    "version": "1.0.0"
+  },
+  "description": "Read-only public portfolio, services and site links for Sahil Alam.",
+  "documentationUrl": "https://aiwithsahil.org/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp.php"
+  },
+  "capabilities": {
+    "resources": {},
+    "tools": {}
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  }
+}

@@ -1,0 +1,35 @@
+# AI With Sahil
+
+> Official personal portfolio of Sahil Alam, digital marketer and web designer in Delhi, India, founder of Pentova Agency.
+
+The website contains services, selected projects, dated evidence and contact information. Portfolio mockups and reported search data are not guaranteed client outcomes.
+
+## Essential pages
+
+- [Portfolio overview (Markdown)](https://aiwithsahil.org/index.md): concise overview of services, work and contact.
+- [Home](https://aiwithsahil.org/): selected work, results, services and project enquiry.
+- [About](https://aiwithsahil.org/about.html): Sahil's identity and background.
+- [Contact](https://aiwithsahil.org/contact.html): official contact paths, project enquiries and audit.
+- [Terms and privacy](https://aiwithsahil.org/terms.html): website information and enquiry data.
+
+## Services
+
+- [Web design and Shopify store development](https://aiwithsahil.org/shopify.html): Mobile-friendly websites, clear calls to action, product details and online-store collections.
+- [Local SEO and Google Business Profile](https://aiwithsahil.org/seo.html): Business Profile creation and management, local search visibility, categories, photos and opening hours.
+- [SEO and generative engine optimization](https://aiwithsahil.org/geo.html): Search Console analysis, page titles, internal links, clear answers and verifiable product facts.
+- [Google Ads management](https://aiwithsahil.org/google-ads.html): Match searches to landing pages and review search terms and enquiries.
+- [Personal branding](https://aiwithsahil.org/personal-branding.html): Audience positioning, profile bios and content drawn from real work.
+
+## Articles
+
+- [Google Maps SEO for Furniture Stores](https://aiwithsahil.org/local-search.html): Help shoppers find your furniture showroom on Google Maps. Learn how to check directions, improve your Business Profile and measure local search visibility.
+- [Shopify Product Page SEO for Furniture](https://aiwithsahil.org/shopify-product-pages.html): Improve Shopify furniture product pages with clear dimensions, useful photos and custom-order details. Try a practical mobile buying test from Sahil Alam.
+- [Google Ads Clicks but No Enquiries?](https://aiwithsahil.org/google-ads-enquiries.html): Getting Google Ads clicks but no enquiries? Check search terms, landing pages, conversion tracking and form delivery before you raise the campaign budget.
+- [Why I Started Pentova Agency](https://aiwithsahil.org/why-i-started-pentova.html): Sahil Alam shares why he started Pentova Agency in Delhi, the lessons from building websites and how digital marketing helps offline businesses grow.
+
+## Optional
+
+- [Pentova Agency](https://pentova.aiwithsahil.org/): agency website.
+- [MCP discovery card](https://aiwithsahil.org/.well-known/mcp/server-card.json): read-only public portfolio data.
+- [LinkedIn](https://www.linkedin.com/in/sahil-alam1/): public personal profile.
+- [GitHub](https://github.com/sahilalam0913): public development profile.
