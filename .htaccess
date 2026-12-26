@@ -31,7 +31,7 @@ ForceType application/json
 <IfModule mod_headers.c>
 <FilesMatch "^index\.(html|md)$">
 Header always merge Vary "Accept"
-Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\""
+Header always set Link "</llms.txt>; rel=describedby, </index.md>; rel=alternate, </.well-known/mcp/server-card.json>; rel=describedby"
 </FilesMatch>
 <FilesMatch "^(server-card|mcp-card|ai-catalog)\.json$">
 Header always set Access-Control-Allow-Origin "*"
